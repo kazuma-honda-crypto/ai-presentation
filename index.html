@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI活用成果レポート — 2026年4月</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --atl-blue: #0052CC;
+      --atl-blue-bg: #DEEBFF;
+      --atl-blue-text: #0747A6;
+      --atl-teal: #00B8D9;
+      --atl-teal-bg: #E6FCFF;
+      --atl-teal-text: #006B80;
+      --atl-green-bg: #E3FCEF;
+      --atl-green-text: #006644;
+      --atl-navy: #091E42;
+      --atl-mid: #42526E;
+      --atl-subtle: #6B778C;
+      --atl-divider: #DFE1E6;
+      --atl-surface: #F4F5F7;
+      --atl-white: #FFFFFF;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans JP', sans-serif;
+      background: var(--atl-surface);
+      color: var(--atl-navy);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .container { width: 100%; max-width: 760px; }
+
+    .hero {
+      background: var(--atl-blue);
+      border-radius: 4px 4px 0 0;
+      padding: 2.5rem 2.5rem 2rem;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 3px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-dot { width: 7px; height: 7px; border-radius: 50%; background: #00B8D9; }
+
+    .hero h1 { font-size: 26px; font-weight: 500; color: #fff; margin-bottom: 0.35rem; line-height: 1.3; }
+    .hero-sub { font-size: 14px; color: rgba(255,255,255,0.65); }
+
+    .body {
+      background: var(--atl-white);
+      border: 1px solid var(--atl-divider);
+      border-top: none;
+      border-radius: 0 0 4px 4px;
+      padding: 2rem 2.5rem 2.5rem;
+    }
+
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 2rem; }
+
+    .metric { background: var(--atl-blue-bg); border-radius: 4px; padding: 1rem 1.1rem; }
+    .metric-label { font-size: 11px; color: var(--atl-blue-text); font-weight: 600; margin-bottom: 6px; letter-spacing: 0.03em; }
+    .metric-value { font-size: 24px; font-weight: 500; color: var(--atl-blue); }
+    .metric-unit { font-size: 13px; font-weight: 400; color: var(--atl-blue-text); }
+
+    .section-label { font-size: 11px; font-weight: 600; color: var(--atl-subtle); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.85rem; }
+
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 2rem; }
+
+    .card {
+      background: var(--atl-white);
+      border: 1px solid var(--atl-divider);
+      border-top: 3px solid var(--atl-blue);
+      border-radius: 4px;
+      padding: 1.2rem 1.3rem;
+      transition: box-shadow 0.15s ease;
+    }
+    .card:nth-child(2) { border-top-color: var(--atl-teal); }
+    .card:hover { box-shadow: 0 4px 16px rgba(9,30,66,0.12); }
+
+    .card-num { font-size: 10px; font-weight: 600; color: var(--atl-subtle); margin-bottom: 7px; letter-spacing: 0.05em; }
+    .card-title { font-size: 14px; font-weight: 600; color: var(--atl-navy); margin-bottom: 10px; line-height: 1.45; }
+    .card-desc { font-size: 13px; color: var(--atl-mid); line-height: 1.65; margin-bottom: 14px; }
+
+    .card-footer { display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--atl-divider); flex-wrap: wrap; }
+
+    .lozenge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 3px; }
+    .loz-green { background: var(--atl-green-bg); color: var(--atl-green-text); }
+    .freq-pill { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 3px; background: #FFF0B3; color: #172B4D; }
+    .saving-text { font-size: 11px; color: var(--atl-subtle); }
+
+    .breakdown { background: var(--atl-surface); border-radius: 4px; padding: 1.1rem 1.3rem; margin-bottom: 2rem; }
+    .breakdown-rows { display: flex; flex-direction: column; gap: 10px; }
+    .brow { display: flex; align-items: center; gap: 10px; }
+    .brow-label { font-size: 12px; color: var(--atl-mid); width: 210px; flex-shrink: 0; }
+    .brow-bar-wrap { flex: 1; background: var(--atl-divider); border-radius: 2px; height: 8px; overflow: hidden; }
+    .brow-bar { height: 8px; border-radius: 2px; }
+    .bar-blue { background: var(--atl-blue); }
+    .bar-teal { background: var(--atl-teal); }
+    .brow-val { font-size: 12px; font-weight: 600; color: var(--atl-navy); width: 80px; text-align: right; flex-shrink: 0; }
+
+    .tool-section { background: var(--atl-surface); border-radius: 4px; padding: 1.1rem 1.3rem; display: flex; align-items: center; gap: 14px; margin-bottom: 2rem; }
+    .rovo-icon { width: 40px; height: 40px; border-radius: 6px; background: var(--atl-blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; font-weight: 700; color: #fff; }
+    .tool-name { font-size: 14px; font-weight: 600; color: var(--atl-navy); }
+    .tool-desc { font-size: 12px; color: var(--atl-subtle); margin-top: 3px; }
+    .connections { display: flex; gap: 6px; margin-top: 8px; }
+    .conn-pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 3px; }
+    .pill-blue { background: var(--atl-blue-bg); color: var(--atl-blue-text); }
+    .pill-teal { background: var(--atl-teal-bg); color: var(--atl-teal-text); }
+
+    .footer { font-size: 12px; color: var(--atl-subtle); padding-top: 1.25rem; border-top: 1px solid var(--atl-divider); display: flex; justify-content: space-between; align-items: center; }
+
+    @media (max-width: 560px) {
+      .hero { padding: 1.75rem 1.5rem 1.5rem; }
+      .body { padding: 1.5rem 1.5rem 2rem; }
+      .metrics { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      .brow-label { width: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-tag">
+        <div class="hero-dot"></div>
+        AI活用成果レポート — 2026年4月
+      </div>
+      <h1>Rovoで実現した、地味だけど効く自動化</h1>
+      <p class="hero-sub">ヘルプページ運営チーム</p>
+    </div>
+
+    <div class="body">
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">自動化した作業数</div>
+          <div class="metric-value">2 <span class="metric-unit">件</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">週あたりの削減時間</div>
+          <div class="metric-value">27〜53 <span class="metric-unit">分</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">年間換算（概算）</div>
+          <div class="metric-value">23〜46 <span class="metric-unit">時間</span></div>
+        </div>
+      </div>
+
+      <p class="section-label">取り組み内容</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-num">JIRA — 自動化 01</div>
+          <div class="card-title">チケットタイトルへのスプリント番号自動入力</div>
+          <div class="card-desc">自動作成チケットのタイトルに含まれる「sp〇〇」番号を毎週3枚分手入力していた。チケット作成時に現スプリント番号が自動で埋め込まれるコードを作成。</div>
+          <div class="card-footer">
+            <span class="lozenge loz-green">完了</span>
+            <span class="freq-pill">週1回</span>
+            <span class="saving-text">2〜3分 / 週削減</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-num">Slack — 自動化 02</div>
+          <div class="card-title">翌営業日期日チケットのSlack自動通知</div>
+          <div class="card-desc">メンバーのチケットを逐一確認していた作業を自動化。翌営業日が期日のチケット番号・リンク・担当者・期日をSlackへ毎日自動報告する仕組みを構築。</div>
+          <div class="card-footer">
+            <span class="lozenge loz-green">完了</span>
+            <span class="freq-pill">毎営業日</span>
+            <span class="saving-text">25〜50分 / 週削減</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-label">週あたりの削減時間 内訳</p>
+      <div class="breakdown">
+        <div class="breakdown-rows">
+          <div class="brow">
+            <div class="brow-label">① スプリント番号入力（週1回）</div>
+            <div class="brow-bar-wrap"><div class="brow-bar bar-blue" style="width: 6%;"></div></div>
+            <div class="brow-val">2〜3分</div>
+          </div>
+          <div class="brow">
+            <div class="brow-label">② 期日チケット確認（週5回）</div>
+            <div class="brow-bar-wrap"><div class="brow-bar bar-teal" style="width: 94%;"></div></div>
+            <div class="brow-val">25〜50分</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-label">使用ツール</p>
+      <div class="tool-section">
+        <div class="rovo-icon">R</div>
+        <div>
+          <div class="tool-name">Rovo — Atlassian AI</div>
+          <div class="tool-desc">AtlassianのAIエージェント。コード生成とワークフロー自動化を支援。</div>
+          <div class="connections">
+            <span class="conn-pill pill-blue">JIRA</span>
+            <span class="conn-pill pill-teal">Slack</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span style="font-style: italic;">「小さな改善の積み重ねが、チームの余白をつくる」</span>
+        <span style="font-size: 11px;">2026年4月 作成</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
