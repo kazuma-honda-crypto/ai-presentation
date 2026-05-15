@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>インボイス制度 チームガイド</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", sans-serif; background: #f5f7fa; color: #1a1a2e; font-size: 15px; line-height: 1.7; }
+  /* ===== ヘッダー ===== */
+  header { background: linear-gradient(135deg, #1e3a5f 0%, #2d6a9f 100%); color: #fff; padding: 20px 32px 20px; }
+  header h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 4px; }
+  header p.subtitle { font-size: 13px; opacity: 0.8; margin-bottom: 0; }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 24px; }
+  /* ===== 解説スタイル ===== */
+  .guide h2 { font-size: 20px; font-weight: 700; color: #1e3a5f; border-left: 5px solid #2d6a9f; padding-left: 12px; margin: 36px 0 16px; }
+  .guide h3 { font-size: 17px; font-weight: 700; color: #2d5a8a; margin: 24px 0 10px; }
+  .guide p { margin-bottom: 12px; }
+  .guide ul, .guide ol { margin: 10px 0 14px 20px; }
+  .guide li { margin-bottom: 6px; }
+  .guide table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  .guide th { background: #1e3a5f; color: #fff; padding: 10px 14px; text-align: left; }
+  .guide td { padding: 9px 14px; border-bottom: 1px solid #e2e8f0; }
+  .guide tr:nth-child(even) td { background: #f0f4f8; }
+  .info-box { background: #e8f4fd; border: 1px solid #90cdf4; border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  .warn-box { background: #fffbeb; border: 1px solid #f6ad55; border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  .point-box { background: #f0fff4; border: 1px solid #68d391; border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e53e3e; color: #fff; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle; }
+  .badge.blue { background: #3182ce; }
+  /* タイムライン */
+  .timeline { position: relative; padding-left: 28px; margin: 20px 0; }
+  .timeline::before { content: ""; position: absolute; left: 10px; top: 6px; bottom: 6px; width: 3px; background: #bee3f8; }
+  .tl-item { position: relative; margin-bottom: 20px; }
+  .tl-dot { position: absolute; left: -23px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: #2d6a9f; border: 3px solid #fff; box-shadow: 0 0 0 2px #2d6a9f; }
+  .tl-dot.red { background: #e53e3e; box-shadow: 0 0 0 2px #e53e3e; }
+  .tl-dot.green { background: #38a169; box-shadow: 0 0 0 2px #38a169; }
+  .tl-date { font-size: 13px; font-weight: 700; color: #4a5568; }
+  .tl-text { font-size: 14px; }
+  /* ===== 図・ビジュアル要素 ===== */
+  .fig-wrap { margin: 24px 0; overflow-x: auto; }
+  .fig-caption { font-size: 12px; color: #718096; text-align: center; margin-top: 8px; }
+  /* 消費税フロー */
+  .tax-flow { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; justify-content: center; margin: 20px 0; }
+  .tax-flow-node { background: #fff; border: 2px solid #2d6a9f; border-radius: 10px; padding: 14px 18px; text-align: center; min-width: 130px; display: flex; flex-direction: column; justify-content: flex-start; }
+  .tax-flow-node .role { font-size: 11px; color: #718096; }
+  .tax-flow-node .name { font-size: 14px; font-weight: 700; color: #1e3a5f; margin: 2px 0; }
+  .tax-flow-node .amount { font-size: 12px; color: #2d6a9f; }
+  .tax-flow-node .tax-calc { font-size: 11px; color: #4a5568; margin: 4px 0 2px; line-height: 1.5; }
+  .tax-flow-node .tax { font-size: 11px; color: #e53e3e; font-weight: 600; }
+  .tax-flow-arrow { font-size: 22px; color: #a0aec0; padding: 0 6px; align-self: center; }
+  .consumer-node { background: #e8f4fd; border-color: #90cdf4; }
+  /* 請求書サンプル */
+  .invoice-sample { background: #fff; border: 2px solid #cbd5e0; border-radius: 10px; padding: 20px 24px; max-width: 480px; margin: 16px auto; font-size: 13px; box-shadow: 2px 2px 8px rgba(0,0,0,0.08); }
+  .invoice-sample .inv-title { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 4px; color: #1e3a5f; }
+  .invoice-sample .inv-num { font-size: 12px; color: #718096; text-align: center; margin-bottom: 14px; }
+  .inv-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #f0f4f8; }
+  .inv-row .label { color: #4a5568; }
+  .inv-row .value { font-weight: 600; color: #1a1a2e; }
+  .inv-reg { background: #e8f4fd; border: 1px solid #90cdf4; border-radius: 4px; padding: 4px 10px; font-family: monospace; font-size: 13px; color: #1e3a5f; font-weight: 700; }
+  .inv-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
+  .inv-table th { background: #f0f4f8; padding: 5px 8px; text-align: left; font-weight: 600; }
+  .inv-table td { padding: 4px 8px; border-bottom: 1px solid #f0f4f8; }
+  .inv-total { font-size: 15px; font-weight: 700; text-align: right; margin-top: 8px; color: #1e3a5f; }
+  /* 特例カード */
+  .tokurei-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 20px 0; }
+  .tokurei-card { background: #fff; border-radius: 12px; padding: 20px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); border-top: 4px solid #2d6a9f; }
+  .tokurei-card.yellow { border-top-color: #d69e2e; }
+  .tokurei-card.green { border-top-color: #38a169; }
+  .tokurei-card .icon { font-size: 32px; margin-bottom: 8px; }
+  .tokurei-card .card-title { font-size: 15px; font-weight: 700; color: #1e3a5f; margin-bottom: 6px; }
+  .tokurei-card .card-point { font-size: 22px; font-weight: 700; color: #2d6a9f; margin: 6px 0; }
+  .tokurei-card.yellow .card-point { color: #d69e2e; }
+  .tokurei-card.green .card-point { color: #38a169; }
+  .tokurei-card .card-desc { font-size: 12px; color: #4a5568; line-height: 1.6; }
+  .tokurei-card .card-period { font-size: 11px; color: #718096; margin-top: 8px; background: #f5f7fa; padding: 4px 8px; border-radius: 4px; }
+  /* 横棒チャート */
+  .bar-chart { margin: 20px 0; }
+  .bar-row { display: flex; align-items: center; margin-bottom: 12px; gap: 12px; }
+  .bar-label { font-size: 12px; color: #4a5568; min-width: 130px; text-align: right; line-height: 1.4; }
+  .bar-track { flex: 1; background: #e2e8f0; border-radius: 6px; height: 32px; position: relative; overflow: visible; }
+  .bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding-left: 10px; font-size: 13px; font-weight: 700; color: #fff; }
+  .bar-fill.green { background: linear-gradient(90deg, #38a169, #48bb78); }
+  .bar-fill.yellow { background: linear-gradient(90deg, #d69e2e, #ecc94b); }
+  .bar-fill.red { background: linear-gradient(90deg, #c53030, #e53e3e); }
+  .bar-pct { font-size: 13px; font-weight: 700; min-width: 40px; }
+  /* 登録番号ビジュアル */
+  .reg-num-visual { display: flex; align-items: center; justify-content: center; gap: 0; margin: 16px 0; flex-wrap: wrap; }
+  .reg-num-block { background: #1e3a5f; color: #fff; font-size: 20px; font-weight: 700; padding: 12px 16px; border-radius: 6px; font-family: monospace; letter-spacing: 2px; }
+  .reg-num-sep { font-size: 14px; color: #718096; padding: 0 8px; align-self: flex-end; padding-bottom: 14px; }
+  .reg-num-label { display: block; font-size: 10px; font-weight: 400; opacity: 0.7; letter-spacing: 0; text-align: center; margin-top: 2px; }
+  /* ===== レスポンシブ ===== */
+  @media (max-width: 600px) {
+    main { padding: 16px 12px; }
+    .guide h2 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>📋 インボイス制度 チームガイド</h1>
+  <p class="subtitle">ヘルプページ改訂作業のための参考資料 ／ 国税庁資料（令和８年４月）・国税庁特設サイトをもとに作成</p>
+</header>
+
+<div id="tab-guide">
+<main>
+<div class="guide">
+
+<h2>1. インボイス制度とは</h2>
+<p>
+  <strong>適格請求書等保存方式（インボイス制度）</strong>とは、消費税の<strong>仕入税額控除</strong>を受けるための制度で、<strong>令和5年（2023年）10月1日</strong>からスタートしました。
+</p>
+<div class="info-box">
+  <strong>仕入税額控除とは？</strong><br>
+  事業者が売上に含まれる消費税を納付する際、仕入れの際に支払った消費税を差し引ける仕組みです。差し引くためには「適格請求書（インボイス）」の保存が必要です。
+</div>
+
+<!-- 消費税の流れ図 -->
+<div class="fig-wrap">
+  <div class="tax-flow">
+    <div class="tax-flow-node">
+      <div class="role">🏭</div>
+      <div class="name">生産・製造業者</div>
+      <div class="amount">売上 50,000円</div>
+      <div class="tax-calc">受け取った消費税 5,000円</div>
+      <div class="tax">= 5,000円納付</div>
+    </div>
+    <div class="tax-flow-arrow">→</div>
+    <div class="tax-flow-node">
+      <div class="role">🏢</div>
+      <div class="name">卸売業者</div>
+      <div class="amount">売上 70,000円</div>
+      <div class="tax-calc">受け取った消費税 7,000円<br>− 支払った消費税 5,000円</div>
+      <div class="tax">= 差額 2,000円納付</div>
+    </div>
+    <div class="tax-flow-arrow">→</div>
+    <div class="tax-flow-node">
+      <div class="role">🏪</div>
+      <div class="name">小売業者</div>
+      <div class="amount">売上 100,000円</div>
+      <div class="tax-calc">受け取った消費税 10,000円<br>− 支払った消費税 7,000円</div>
+      <div class="tax">= 差額 3,000円納付</div>
+    </div>
+    <div class="tax-flow-arrow">→</div>
+    <div class="tax-flow-node consumer-node">
+      <div class="role">🧑</div>
+      <div class="name">消費者</div>
+      <div class="amount">合計 110,000円</div>
+      <div class="tax">消費税 10,000円負担<br><span style="font-size:10px;color:#718096">（= 5,000+2,000+3,000円）</span></div>
+    </div>
+  </div>
+  <p class="fig-caption">▲ 各事業者は「受け取った消費税 − 支払った消費税」の差額だけを納付します（仕入税額控除の仕組み）</p>
+</div>
+<p>
+  インボイス制度以前は、帳簿と「請求書等」があれば仕入税額控除が受けられましたが、<strong>制度開始後は登録番号のある適格請求書の保存が原則必要</strong>になりました。
+</p>
+
+<h2>2. 適格請求書発行事業者の登録</h2>
+<p>
+  適格請求書を発行するには、税務署への申請を行い<strong>「適格請求書発行事業者」</strong>として登録が必要です。
+</p>
+<ul>
+  <li>登録を受けると <strong>登録番号（T＋法人番号13桁 または T＋個人識別番号13桁）</strong>が付与されます</li>
+  <li>登録事業者は基準期間の課税売上高にかかわらず<strong>課税事業者</strong>になります</li>
+  <li>国税庁の「<strong>適格請求書発行事業者公表サイト</strong>」で登録状況を確認できます</li>
+</ul>
+
+<!-- 登録番号ビジュアル -->
+<div class="fig-wrap">
+  <div class="reg-num-visual">
+    <div class="reg-num-block">T<span class="reg-num-label">頭文字</span></div>
+    <div class="reg-num-sep">+</div>
+    <div class="reg-num-block" style="letter-spacing:4px">1234567890123<span class="reg-num-label">13桁の番号（法人番号 or 個人識別番号）</span></div>
+  </div>
+  <p class="fig-caption">▲ 登録番号のフォーマット（例：T1234567890123）</p>
+</div>
+<div class="warn-box">
+  ⚠️ 免税事業者（売上1,000万円以下）が登録するとその時点で<strong>課税事業者になる</strong>ため、消費税の申告・納付義務が発生します。登録前に税理士への確認を推奨します。
+</div>
+
+<h2>3. 適格請求書の必須記載事項（6項目）</h2>
+<table>
+  <thead><tr><th>#</th><th>記載が必要な事項</th><th>具体例</th></tr></thead>
+  <tbody>
+    <tr><td>①</td><td>適格請求書発行事業者の氏名または名称<strong>および登録番号</strong></td><td>株式会社〇〇 T1234567890123</td></tr>
+    <tr><td>②</td><td>取引年月日</td><td>2025年5月15日</td></tr>
+    <tr><td>③</td><td>取引内容（軽減税率対象の場合はその旨）</td><td>コンサルティング料（10%）</td></tr>
+    <tr><td>④</td><td>税率ごとに区分した合計額および適用税率</td><td>10%対象：110,000円</td></tr>
+    <tr><td>⑤</td><td>税率ごとに区分した消費税額等</td><td>消費税：10,000円</td></tr>
+    <tr><td>⑥</td><td>書類の交付を受ける事業者の氏名または名称</td><td>株式会社△△ 御中</td></tr>
+  </tbody>
+</table>
+
+<!-- 適格請求書サンプル -->
+<div class="fig-wrap">
+  <div class="invoice-sample">
+    <div class="inv-title">請 求 書</div>
+    <div class="inv-num">No. 2025-001</div>
+    <div class="inv-row"><span class="label">宛先</span><span class="value">株式会社△△ 御中　<span style="font-size:11px;color:#718096">← ⑥受取人名</span></span></div>
+    <div class="inv-row"><span class="label">発行日</span><span class="value">2025年5月15日　<span style="font-size:11px;color:#718096">← ②取引年月日</span></span></div>
+    <div class="inv-row" style="margin-top:6px">
+      <span class="label">発行者</span>
+      <span class="value">株式会社〇〇　<span style="font-size:11px;color:#718096">← ①発行事業者名</span></span>
+    </div>
+    <div class="inv-row" style="padding-bottom:10px">
+      <span class="label">登録番号</span>
+      <span class="inv-reg">T 1 2 3 4 5 6 7 8 9 0 1 2 3　<span style="font-size:11px;color:#2d6a9f">← ①登録番号</span></span>
+    </div>
+    <table class="inv-table" style="margin-top:12px">
+      <tr><th>品目</th><th>税率</th><th>金額（税抜）</th></tr>
+      <tr><td>コンサルティング料 <span style="font-size:11px;color:#4a5568">← ③取引内容</span></td><td>10%</td><td>100,000円</td></tr>
+      <tr><td>食料品 ※軽減税率 <span style="font-size:11px;color:#4a5568">← ③軽減税率の旨</span></td><td>8%</td><td>5,000円</td></tr>
+    </table>
+    <div style="margin-top:8px;font-size:12px;color:#4a5568">
+      <div class="inv-row"><span>10%対象合計 ← ④</span><span>100,000円（消費税 10,000円 ← ⑤）</span></div>
+      <div class="inv-row"><span>8%対象合計 ← ④</span><span>5,000円（消費税 400円 ← ⑤）</span></div>
+    </div>
+    <div class="inv-total">合計請求額：115,400円</div>
+  </div>
+  <p class="fig-caption">▲ 適格請求書（インボイス）のサンプル。①〜⑥すべての記載が必要です</p>
+</div>
+
+<h2>4. 経過措置（免税事業者からの仕入れ）</h2>
+<p>
+  登録をしていない<strong>免税事業者</strong>からの仕入れは、インボイスが発行されないため仕入税額控除が原則できません。ただし、以下の<strong>経過措置</strong>として段階的に控除割合が縮小されています。
+</p>
+<div class="timeline">
+  <div class="tl-item">
+    <div class="tl-dot green"></div>
+    <div class="tl-date">令和5年（2023年）10月1日 〜 令和8年（2026年）9月30日</div>
+    <div class="tl-text">免税事業者からの仕入れでも <strong>80%</strong> 控除可能</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-dot" style="background:#4caf50;box-shadow:0 0 0 2px #4caf50"></div>
+    <div class="tl-date">令和8年（2026年）10月1日 〜 令和10年（2028年）9月30日 <span style="background:#fff3cd;color:#856404;font-size:11px;padding:1px 6px;border-radius:3px;margin-left:4px">今年の改正</span></div>
+    <div class="tl-text">免税事業者からの仕入れでも <strong>70%</strong> 控除可能</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-dot" style="background:#d69e2e;box-shadow:0 0 0 2px #d69e2e"></div>
+    <div class="tl-date">令和10年（2028年）10月1日 〜 令和12年（2030年）9月30日</div>
+    <div class="tl-text">免税事業者からの仕入れでも <strong>50%</strong> 控除可能</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-dot" style="background:#e07b39;box-shadow:0 0 0 2px #e07b39"></div>
+    <div class="tl-date">令和12年（2030年）10月1日 〜 令和13年（2031年）9月30日</div>
+    <div class="tl-text">免税事業者からの仕入れでも <strong>30%</strong> 控除可能</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-dot red"></div>
+    <div class="tl-date">令和13年（2031年）10月1日 〜</div>
+    <div class="tl-text">免税事業者からの仕入れは <strong>控除不可（0%）</strong></div>
+  </div>
+</div>
+
+<!-- 経過措置 横棒チャート -->
+<div class="fig-wrap">
+  <div class="bar-chart">
+    <div class="bar-row">
+      <div class="bar-label">R5.10〜R8.9<br>（制度開始〜現在）</div>
+      <div class="bar-track" style="overflow:hidden"><div class="bar-fill green" style="width:80%">80% 控除可能</div></div>
+      <div class="bar-pct" style="color:#38a169">80%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label" style="color:#2e7d32;font-weight:700">⚠️ R8.10〜R10.9<br>（今年10月から）</div>
+      <div class="bar-track" style="overflow:hidden"><div class="bar-fill green" style="width:70%;background:linear-gradient(90deg,#388e3c,#66bb6a)">70% 控除可能</div></div>
+      <div class="bar-pct" style="color:#388e3c">70%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">R10.10〜R12.9</div>
+      <div class="bar-track" style="overflow:hidden"><div class="bar-fill yellow" style="width:50%">50% 控除可能</div></div>
+      <div class="bar-pct" style="color:#d69e2e">50%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">R12.10〜R13.9</div>
+      <div class="bar-track" style="overflow:hidden"><div class="bar-fill" style="width:30%;background:linear-gradient(90deg,#e64a19,#ff7043)">30% 控除可能</div></div>
+      <div class="bar-pct" style="color:#e64a19">30%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">R13.10〜<br>（2031年以降）</div>
+      <div class="bar-track" style="overflow:hidden"><div class="bar-fill red" style="width:100%;background:#e2e8f0;color:#c53030">控除不可（0%）</div></div>
+      <div class="bar-pct" style="color:#e53e3e">0%</div>
+    </div>
+  </div>
+  <p class="fig-caption">▲ 免税事業者からの仕入れに対する控除割合の推移（今回の改正後）</p>
+</div>
+<div class="warn-box">
+  ⚠️ <strong>今年（令和8年）10月1日からこの割合が80%→70%に変わります。</strong>さらに令和10年・12年・13年と段階的に縮小し最終的に控除不可となります。免税事業者との取引が多い事業者への影響が大きくなります。
+</div>
+
+<h2>5. 主要な特例制度</h2>
+
+<h3 style="margin-top:20px;margin-bottom:12px;color:#4a5568;font-size:15px;font-weight:600">【買い手側】仕入税額控除の特例</h3>
+<div class="tokurei-cards">
+  <div class="tokurei-card yellow">
+    <div class="icon">🪙</div>
+    <div class="card-title">少額特例</div>
+    <div class="card-point">1万円未満ならインボイス不要</div>
+    <div class="card-desc">
+      課税売上高 <strong>1億円以下</strong> の事業者限定。<br>
+      税込1万円未満の課税仕入れはインボイスなし・帳簿のみで仕入税額控除が可能。<br>
+      少額取引の多い業種で特に効果的。
+    </div>
+    <div class="card-period">📅 R5.10.1 〜 R11.9.30 まで</div>
+  </div>
+  <div class="tokurei-card green">
+    <div class="icon">↩️</div>
+    <div class="card-title">返還インボイス特例</div>
+    <div class="card-point">1万円未満の返品・値引きは発行不要</div>
+    <div class="card-desc">
+      税込1万円未満の売上返還（値引き・返品・割戻し等）については、<br>
+      返還インボイスの発行義務が免除される。<br>
+      振込手数料の処理などにも適用可能。
+    </div>
+    <div class="card-period">📅 恒久措置（期限なし）</div>
+  </div>
+</div>
+
+<h3 style="margin-top:28px;margin-bottom:12px;color:#4a5568;font-size:15px;font-weight:600">【売り手側】納付税額の特例（今回の改正で大きく変わります）</h3>
+<div class="tokurei-cards">
+  <div class="tokurei-card" style="border-top-color:#9e9e9e;opacity:0.8">
+    <div class="icon">🧾</div>
+    <div class="card-title">2割特例 <span style="background:#e53e3e;color:#fff;font-size:11px;padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:middle">終了</span></div>
+    <div class="card-point" style="color:#9e9e9e;font-size:18px">売上税額の 20% のみ納付</div>
+    <div class="card-desc">
+      インボイス登録のために課税事業者になった小規模事業者向け。<br>
+      個人・法人ともに利用可能だった。確定申告書への付記のみでOK。
+    </div>
+    <div class="card-period" style="background:#fff0f0;color:#c53030">⚠️ R5.10.1 〜 R8.9.30 含む課税期間で終了</div>
+  </div>
+  <div class="tokurei-card" style="border-top-color:#4caf50">
+    <div class="icon">🆕</div>
+    <div class="card-title">3割特例 <span style="background:#2d6a9f;color:#fff;font-size:11px;padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:middle">新設</span></div>
+    <div class="card-point" style="color:#2d6a9f">売上税額の 30% のみ納付</div>
+    <div class="card-desc">
+      <strong>個人事業主のみ対象（法人は対象外）。</strong><br>
+      基準期間の課税売上高が1,000万円以下であること。<br>
+      令和9年分・令和10年分の申告に限り適用可能。
+    </div>
+    <div class="card-period">📅 令和9年分・令和10年分の申告のみ</div>
+  </div>
+  <div class="tokurei-card" style="border-top-color:#7b5ea7">
+    <div class="icon">🔄</div>
+    <div class="card-title">簡易課税への移行緩和 <span style="background:#2d6a9f;color:#fff;font-size:11px;padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:middle">新設</span></div>
+    <div class="card-point" style="color:#7b5ea7;font-size:16px">届出期限の特例</div>
+    <div class="card-desc">
+      通常、簡易課税を使いたい課税期間の<strong>開始前</strong>に届出書が必要。<br>
+      2割特例または3割特例を使った事業者に限り、<strong>翌課税期間の確定申告期限まで</strong>に提出すれば翌期から適用可能。
+    </div>
+    <div class="card-period">📅 2割・3割特例を使った事業者が対象</div>
+  </div>
+</div>
+
+<div class="warn-box" style="margin-top:16px">
+  ⚠️ <strong>法人は3割特例の対象外です。</strong>2割特例が令和8年9月30日を含む課税期間で終了した後は、原則課税または簡易課税へ移行して消費税を計算・納付する必要があります。
+</div>
+
+<h2>6. 今年（令和8年）10月1日以降の変化点まとめ</h2>
+<div class="warn-box">
+  <strong>📅 令和8年（2026年）10月1日 は重要な節目です。</strong>ヘルプページの改訂はこの変化に対応するための作業です。
+</div>
+<table>
+  <thead><tr><th>項目</th><th>〜 令和8年9月30日</th><th>令和8年10月1日〜</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>免税事業者からの仕入れ<br>（経過措置）</strong></td>
+      <td>80% 控除可能</td>
+      <td>⚠️ <strong>70% 控除可能</strong>に縮小<br><span style="font-size:12px;color:#718096">（R10.10→50%、R12.10→30%、R13.10→0%）</span></td>
+    </tr>
+    <tr>
+      <td><strong>2割特例</strong></td>
+      <td>適用可能（個人・法人）</td>
+      <td>⚠️ <strong>R8.9.30を含む課税期間で終了</strong><br><span style="font-size:12px;color:#718096">法人はこの後、原則課税または簡易課税へ移行</span></td>
+    </tr>
+    <tr>
+      <td><strong>3割特例</strong><br><span style="font-size:12px;color:#2d6a9f">（新設）</span></td>
+      <td>なし</td>
+      <td>🆕 <strong>個人事業主のみ</strong>、令和9年分・10年分の申告に適用可能</td>
+    </tr>
+    <tr>
+      <td><strong>簡易課税への移行緩和</strong><br><span style="font-size:12px;color:#2d6a9f">（新設）</span></td>
+      <td>なし</td>
+      <td>🆕 2割・3割特例適用者は翌課税期間の申告期限までに届出書提出で翌期から適用可</td>
+    </tr>
+    <tr>
+      <td><strong>少額特例</strong></td>
+      <td>適用可能</td>
+      <td>引き続き適用可能<br>（令和11年9月末まで）</td>
+    </tr>
+    <tr>
+      <td><strong>返還インボイス特例</strong></td>
+      <td>適用可能（恒久）</td>
+      <td>引き続き適用可能（恒久）</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>7. 完全移行スケジュール</h2>
+<table>
+  <thead><tr><th>時期</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td>令和5年（2023年）10月1日</td><td>インボイス制度開始・2割特例開始・少額特例開始・経過措置80%開始</td></tr>
+    <tr style="background:#fff8e1"><td><strong>令和8年（2026年）10月1日</strong></td><td><strong>⚠️ 経過措置 80% → 70% に変更（今年の改正）</strong></td></tr>
+    <tr style="background:#fff8e1"><td><strong>令和8年（2026年）9月30日<br>含む課税期間末</strong></td><td><strong>⚠️ 2割特例が終了（今年の改正）</strong></td></tr>
+    <tr style="background:#e8f4fd"><td><strong>令和9年分・令和10年分</strong></td><td><strong>🆕 3割特例（個人事業主のみ）が適用可能（今年の改正）</strong></td></tr>
+    <tr><td>令和10年（2028年）10月1日</td><td>経過措置 70% → 50% に変更</td></tr>
+    <tr><td>令和11年（2029年）9月30日</td><td>少額特例が終了</td></tr>
+    <tr><td>令和12年（2030年）10月1日</td><td>経過措置 50% → 30% に変更</td></tr>
+    <tr><td>令和13年（2031年）10月1日〜</td><td>完全移行。免税事業者からの仕入れは全額控除不可（0%）</td></tr>
+  </tbody>
+</table>
+
+<h2>8. よくある誤解・注意点</h2>
+<ul>
+  <li>インボイスが<strong>ない</strong>と仕入税額控除が<strong>完全にできない</strong>わけではない（経過措置・少額特例あり）</li>
+  <li>免税事業者が登録するかどうかは任意。ただし取引先への影響を考慮する必要がある</li>
+  <li>簡易課税制度を選択している事業者はインボイスの保存が不要（みなし仕入率で計算するため）</li>
+  <li>適格請求書の記載事項に誤りがあった場合、<strong>修正した適格請求書（修正インボイス）</strong>の交付が必要</li>
+</ul>
+
+<div class="point-box">
+  💡 <strong>ヘルプページ改訂時のチェックポイント</strong><br>
+  <ul style="margin-top:8px">
+    <li>「80%控除」という記載があれば「70%（令和8年10月以降）」への更新が必要かもしれない</li>
+    <li>経過措置の割合や終了日が記載されている場合、改正後のスケジュール（80%→70%→50%→30%→0%）と照合する</li>
+    <li>「2割特例」が使えると案内している記載は、令和8年9月30日を含む課税期間で終了することを追記する</li>
+    <li>2割特例終了後について法人向けの説明が必要な場合は「原則課税または簡易課税へ移行」の案内を確認する</li>
+    <li>「3割特例」（個人事業主のみ・令和9〜10年分）への言及が必要なページがあれば追記を検討する</li>
+    <li>少額特例の有効期間（令和11年9月末まで）が正しく案内されているか確認する</li>
+  </ul>
+</div>
+
+</div>
+</main>
+</div>
+</body>
+</html>
